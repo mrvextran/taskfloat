@@ -1,5 +1,4 @@
 # TaskFloat
-<<<<<<< HEAD
 Your tasks. Always in sight.
 =======
 
