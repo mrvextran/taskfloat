@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>TaskFloat - Your tasks. Always in sight.</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="logo-area">
+        <div class="logo-icon">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>
+            <path d="m15 5 4 4"/>
+          </svg>
+        </div>
+        <div class="logo-title">TaskFloat</div>
+      </div>
+      <ul class="nav-menu">
+        <li class="nav-item active" data-view="tasks" data-filter="all">
+          All Tasks
+        </li>
+        <li class="nav-item" data-view="tasks" data-filter="today">
+          Due Today
+        </li>
+        <li class="nav-item" data-view="tasks" data-filter="upcoming">
+          Upcoming
+        </li>
+        <li class="nav-item" data-view="tasks" data-filter="completed">
+          Completed
+        </li>
+        <li class="nav-item" data-view="settings">
+          Settings
+        </li>
+      </ul>
+      <div class="sidebar-footer">
+        <button class="btn btn-secondary" id="toggle-overlay-btn" style="width: 100%;">
+          Toggle Overlay
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Tasks View Container -->
+      <div id="view-tasks" class="view-container" style="display: flex; flex-direction: column; height: 100%;">
+        <header class="header">
+          <h1 id="view-title">All Tasks</h1>
+          <div class="header-actions">
+            <input type="text" id="search-input" class="search-box" placeholder="Search tasks...">
+            <button class="btn" id="new-task-btn">
+              New Task
+            </button>
+          </div>
+        </header>
+        <div class="content-body">
+          <div class="task-list" id="task-list">
+            <!-- Dynamic Tasks -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Settings View Container -->
+      <div id="view-settings" class="view-container" style="display: none; flex-direction: column; height: 100%;">
+        <header class="header">
+          <h1>Settings</h1>
+        </header>
+        <div class="content-body">
+          <div class="settings-section">
+            <h3>Cloud Account (Supabase Sync)</h3>
+            <div id="auth-logged-out" style="display: block;">
+              <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">Sign in to sync your tasks securely across devices with Row Level Security.</p>
+              <div class="form-group">
+                <label for="auth-email">Email</label>
+                <input type="email" id="auth-email" class="form-control" placeholder="you@example.com">
+              </div>
+              <div class="form-group">
+                <label for="auth-password">Password</label>
+                <input type="password" id="auth-password" class="form-control" placeholder="••••••••">
+              </div>
+              <div style="display: flex; gap: 10px; margin-top: 12px;">
+                <button type="button" class="btn" id="auth-signin-btn">Sign In</button>
+                <button type="button" class="btn btn-secondary" id="auth-signup-btn">Sign Up</button>
+              </div>
+            </div>
+            <div id="auth-logged-in" style="display: none;">
+              <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">Signed in as <strong id="auth-user-email" style="color: var(--text-color);"></strong></p>
+              <button type="button" class="btn btn-secondary btn-danger" id="auth-signout-btn">Sign Out</button>
+            </div>
+            <div id="auth-message" style="font-size: 12px; margin-top: 10px; color: var(--text-muted);"></div>
+          </div>
+
+          <div class="settings-section">
+            <h3>Appearance</h3>
+            <div class="setting-item">
+              <div>
+                <strong>Overlay Opacity</strong>
+                <p style="font-size: 13px; color: var(--text-muted);">Adjust floating overlay window transparency</p>
+              </div>
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <input type="range" id="opacity-slider" min="0.3" max="1.0" step="0.05" value="1.0" style="accent-color: var(--text-color); cursor: pointer;">
+                <span id="opacity-value" style="font-size: 13px; min-width: 40px; text-align: right;">100%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <h3>System Integration</h3>
+            <div class="setting-item">
+              <div>
+                <strong>Start with Windows</strong>
+                <p style="font-size: 13px; color: var(--text-muted);">Launch TaskFloat automatically when Windows starts</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="autostart-toggle">
+                <span class="slider"></span>
+              </label>
+            </div>
+            <div class="setting-item">
+              <div>
+                <strong>Floating Overlay</strong>
+                <p style="font-size: 13px; color: var(--text-muted);">Show or hide the always-on-top desktop overlay</p>
+              </div>
+              <button class="btn btn-secondary" id="settings-toggle-overlay">Toggle Overlay</button>
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <h3>About TaskFloat</h3>
+            <p style="font-size: 13px; color: var(--text-muted); line-height: 1.5;">
+              <strong>TaskFloat v1.0.0</strong><br>
+              Your tasks. Always in sight.<br>
+              Built for Windows with native floating overlay, local persistence, and reminders.
+            </p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Task Modal (Create / Edit) -->
+  <div class="modal-overlay" id="task-modal">
+    <div class="modal">
+      <h2 id="modal-title">Create New Task</h2>
+      <form id="task-form">
+        <input type="hidden" id="task-id">
+        <div class="form-group">
+          <label for="task-title-input">Task Title *</label>
+          <input type="text" id="task-title-input" class="form-control" required placeholder="e.g. Finish project specification">
+        </div>
+        <div class="form-group">
+          <label for="task-desc-input">Description (Optional)</label>
+          <textarea id="task-desc-input" class="form-control" placeholder="Add any details or notes..."></textarea>
+        </div>
+        <div class="form-group">
+          <label for="task-date-input">Scheduled Date</label>
+          <input type="date" id="task-date-input" class="form-control">
+        </div>
+        <div class="form-group">
+          <label for="task-reminder-input">Reminder Time (Optional)</label>
+          <input type="datetime-local" id="task-reminder-input" class="form-control">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="modal-cancel">Cancel</button>
+          <button type="submit" class="btn" id="modal-submit">Save Task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

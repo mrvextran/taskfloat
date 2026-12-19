@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>TaskFloat Overlay</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="overlay-body">
+  <div class="overlay-header">
+    <div class="overlay-title" style="display: flex; align-items: center; gap: 8px;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>
+        <path d="m15 5 4 4"/>
+      </svg>
+      TaskFloat
+    </div>
+    <div class="overlay-controls">
+      <button class="overlay-btn" id="open-main-btn" title="Open Main App">Open App</button>
+      <button class="overlay-btn" id="close-overlay-btn" title="Hide Overlay">Close</button>
+    </div>
+  </div>
+  <div class="overlay-content" id="overlay-content-area">
+    <!-- Rendered via overlay-renderer.js -->
+  </div>
+
+  <script src="overlay-renderer.js"></script>
+</body>
+</html>
