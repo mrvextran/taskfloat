@@ -1,19 +1,17 @@
 # TaskFloat
-Your tasks. Always in sight.
-=======
 
 > Your tasks. Always in sight.
 
-TaskFloat is a lightweight, modern task-management application built for Windows featuring an always-on-top desktop overlay, secure cloud synchronisation via Supabase, local persistence, and automated reminders.
+TaskFloat is a lightweight, modern task-management application built for Windows featuring an always-on-top desktop overlay, secure cloud synchronisation via Supabase, local persistence, subtasks, and automated reminders.
 
 ---
 
 ## Features
 
 - **Floating Desktop Overlay:** A sleek, opaque, always-on-top window that keeps pending tasks visible above all other windows.
-- **Two-Section Workflow:** Clear separation between pending **To-Do** items and recently **Completed** tasks (last 24 hours).
+- **Subtasks & Two-Section Workflow:** Add and check off subtasks for each task, with clear separation between pending **To-Do** items and recently **Completed** tasks (last 24 hours).
 - **Cloud Synchronisation & RLS:** Secure multi-user cloud sync backed by PostgreSQL and Row Level Security (RLS) via Supabase.
-- **Local Persistence & Reminders:** Offline-first local JSON storage with scheduled desktop toast notifications.
+- **Local Persistence & Auto-Start:** Offline-first local JSON storage (`taskfloat-data.json`) with an option to automatically launch TaskFloat when Windows starts.
 - **Sleek Dark Theme:** Modern obsidian black UI.
 
 ---
@@ -53,7 +51,7 @@ TaskFloat/
 ### 1. Clone & Install Dependencies
 
 ```bash
-git clone https://github.com/your-username/TaskFloat.git
+git clone https://github.com/mrvextran/taskfloat.git
 cd TaskFloat
 npm install
 ```
@@ -92,7 +90,7 @@ The generated installer and binaries will be available inside the `dist/` direct
 
 ## Supabase Database Setup & RLS
 
-1. Create a `tasks` table in your Supabase SQL Editor:
+1. Create a `tasks` table in your Supabase SQL Editor with subtasks support:
 ```sql
 create table tasks (
   id text primary key,
@@ -102,6 +100,7 @@ create table tasks (
   scheduled_date date,
   reminder_time text,
   completed_at timestamp with time zone,
+  subtasks jsonb default '[]'::jsonb,
   user_id uuid references auth.users(id),
   created_at timestamp with time zone default timezone('utc'::text, now()) not null
 );
@@ -120,7 +119,14 @@ with check (auth.uid() = user_id);
 
 ---
 
+## Auto-Start Feature
+
+TaskFloat supports starting automatically when Windows boots up:
+- **Local Persistence:** Your preference is saved locally in `taskfloat-data.json`.
+- **Implementation:** When enabled in **Settings** ("Start with Windows"), Electron utilizes `app.setLoginItemSettings()` to register the application executable (`process.execPath`) securely into Windows startup registry/items.
+
+---
+
 ## License
 
 MIT
->>>>>>> 4dcb19b (Finished Prototype Version of the Application.)
