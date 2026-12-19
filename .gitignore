@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+
+# Build Output / Packaging
+dist/
+build/
+release/
+
+# Environment Variables & Secrets
+.env
+.env.example
+.env.local
+.env.production
+
+# Logs & Temporary Files
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS Specific Files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+
+# Local User Data & Database
+taskfloat-data.json
+
+# Internal Tooling State
+.kilo/
+
+# Specifications
+MOBILE_TODO.md
+TASKFLOAT_SPEC.md
